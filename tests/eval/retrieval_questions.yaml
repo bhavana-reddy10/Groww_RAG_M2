@@ -1,0 +1,81 @@
+# Questions for checking retrieval. {} becomes each scheme's name in turn.
+# topics: every chunk needed to answer. An empty list means the sources lack the answer.
+# Tune rules with "dev" only. "holdout" is for the final check; if a fix comes from a
+# holdout miss, move that question to dev and write a new one.
+
+dev:
+  - {q: "What is the expense ratio of {}?", topics: [costs]}
+  - {q: "How much does {} charge every year?", topics: [costs]}
+  - {q: "TER for {}", topics: [costs]}
+  - {q: "What yearly fee is deducted by {}?", topics: [costs]}
+  - {q: "Is stamp duty charged on {}?", topics: [costs]}
+  - {q: "What is the exit load of {}?", topics: [exit_load]}
+  - {q: "Penalty for withdrawing early from {}", topics: [exit_load]}
+  - {q: "What happens if I redeem {} within 10 days?", topics: [exit_load]}
+  - {q: "Do I pay anything if I take my money out of {} after 6 months?", topics: [exit_load]}
+  - {q: "Fee for selling {} units early", topics: [exit_load]}
+  - {q: "What is the minimum SIP for {}?", topics: [investment_limits]}
+  - {q: "Smallest lumpsum allowed in {}", topics: [investment_limits]}
+  - {q: "Can I start with 500 rupees in {}?", topics: [investment_limits]}
+  - {q: "What is the least amount I can put in {}?", topics: [investment_limits]}
+  - {q: "What is the riskometer level of {}?", topics: [risk_benchmark]}
+  - {q: "How risky is {}?", topics: [risk_benchmark]}
+  - {q: "Which index does {} follow?", topics: [risk_benchmark]}
+  - {q: "What is {} measured against?", topics: [risk_benchmark]}
+  - {q: "What is the NAV of {}?", topics: [nav_size]}
+  - {q: "Current unit price of {}", topics: [nav_size]}
+  - {q: "How big is {}?", topics: [nav_size]}
+  - {q: "Total assets managed under {}", topics: [nav_size]}
+  - {q: "How are gains from {} taxed?", topics: [tax]}
+  - {q: "LTCG rate for {}", topics: [tax]}
+  - {q: "Do I pay tax when I redeem {}?", topics: [tax]}
+  - {q: "Who manages {}?", topics: [fund_profile]}
+  - {q: "What is the objective of {}?", topics: [fund_profile]}
+  - {q: "ISIN of {}", topics: [fund_profile]}
+  - {q: "What does {} invest in?", topics: [fund_profile]}
+  - {q: "Expense ratio and exit load of {}", topics: [costs, exit_load]}
+  - {q: "What are the minimum SIP and benchmark of {}?", topics: [investment_limits, risk_benchmark]}
+  - {q: "NAV and fund manager of {}", topics: [nav_size, fund_profile]}
+  - {q: "Exit load and tax on redemption of {}", topics: [exit_load, tax]}
+  - {q: "When was {} launched?", topics: []}
+  - {q: "What are the top holdings of {}?", topics: []}
+  - {q: "What is the lock-in period of {}?", topics: []}
+  - {q: "Portfolio turnover of {}", topics: []}
+  - {q: "How do I download my {} statement?", topics: []}
+
+holdout:
+  - {q: "Annual charges for {}", topics: [costs]}
+  - {q: "What percentage does {} take as fees?", topics: [costs]}
+  - {q: "How much is the total expense ratio in {}?", topics: [costs]}
+  - {q: "What is the stamp duty rate for {}?", topics: [costs]}
+  - {q: "Is there a charge for leaving {} before one year?", topics: [exit_load]}
+  - {q: "How long must I hold {} to have no exit load?", topics: [exit_load]}
+  - {q: "What do I pay on early redemption from {}?", topics: [exit_load]}
+  - {q: "Charges on withdrawal from {}", topics: [exit_load]}
+  - {q: "Minimum investment in {}", topics: [investment_limits]}
+  - {q: "Lowest monthly SIP amount for {}", topics: [investment_limits]}
+  - {q: "How much do I need at minimum to invest one time in {}?", topics: [investment_limits]}
+  - {q: "Is a 100 rupee SIP allowed in {}?", topics: [investment_limits]}
+  - {q: "What is the risk rating of {}?", topics: [risk_benchmark]}
+  - {q: "What risk level is {}?", topics: [risk_benchmark]}
+  - {q: "Benchmark index used by {}", topics: [risk_benchmark]}
+  - {q: "What is {} compared against?", topics: [risk_benchmark]}
+  - {q: "Latest net asset value of {}", topics: [nav_size]}
+  - {q: "How much is one unit of {}?", topics: [nav_size]}
+  - {q: "AUM of {} in crores", topics: [nav_size]}
+  - {q: "What is the fund size of {}?", topics: [nav_size]}
+  - {q: "Short term capital gains tax on {}", topics: [tax]}
+  - {q: "What tax applies to {} after two years?", topics: [tax]}
+  - {q: "Taxation of {}", topics: [tax]}
+  - {q: "Names of the fund managers of {}", topics: [fund_profile]}
+  - {q: "Which category does {} belong to?", topics: [fund_profile]}
+  - {q: "What type of fund is {}?", topics: [fund_profile]}
+  - {q: "Who looks after {}?", topics: [fund_profile]}
+  - {q: "What are the riskometer level and NAV of {}?", topics: [risk_benchmark, nav_size]}
+  - {q: "Minimum SIP and expense ratio of {}", topics: [investment_limits, costs]}
+  - {q: "Who manages {} and what is its benchmark?", topics: [fund_profile, risk_benchmark]}
+  - {q: "Exit load, expense ratio and minimum SIP of {}", topics: [exit_load, costs, investment_limits]}
+  - {q: "Who is the auditor of {}?", topics: []}
+  - {q: "What sectors does {} hold?", topics: []}
+  - {q: "What was the NAV of {} last year?", topics: []}
+  - {q: "Does {} have an ELSS lock-in?", topics: []}

@@ -1,0 +1,19 @@
+# Links used in replies that do not cite a scheme page.
+# verified_on is the date someone opened the link in a browser and saw the right
+# page. It is shown to users as the "last updated" date. Leave it empty until then:
+# an unverified factsheet link is never shown.
+
+education:
+  amfi:
+    url: https://www.amfiindia.com/investor
+    verified_on: 2026-12-27
+  sebi:
+    url: https://investor.sebi.gov.in/understanding_mf.html
+    verified_on: 2026-12-27
+
+# One per AMC, named as in sources.yaml. These are listing pages, not monthly PDFs,
+# so they always lead to the latest factsheet.
+factsheets:
+  HDFC:
+    url: https://www.hdfcfund.com/mutual-funds/factsheets
+    verified_on: 2026-12-27

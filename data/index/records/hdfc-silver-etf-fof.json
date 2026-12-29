@@ -1,0 +1,30 @@
+{
+  "scheme_id": "hdfc-silver-etf-fof",
+  "scheme_name": "HDFC Silver ETF FoF Direct Growth",
+  "amc": "HDFC Mutual Fund",
+  "source_url": "https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth",
+  "fetched_at": "2026-12-27",
+  "facts": {
+    "category": "Commodities",
+    "sub_category": "Silver",
+    "expense_ratio_pct": 0.22,
+    "exit_load": "Exit load of 1%, if redeemed within 15 days.",
+    "min_sip_inr": 100,
+    "min_lumpsum_inr": 100,
+    "riskometer": "Very High",
+    "benchmark": "Domestic Price of Silver",
+    "fund_managers": [
+      "Arun Agarwal",
+      "Nandita Menezes"
+    ],
+    "nav_inr": 24.3847,
+    "nav_date": "2026-12-24",
+    "fund_size_inr_crore": 3222.1,
+    "lock_in": "not stated",
+    "objective": "The scheme is seek to capital appreciation by investing in units of HDFC Silver ETF (HSETF).",
+    "tax": "If you redeem within two years, returns are taxed as per your Income Tax slab. If you redeem after two years, returns are taxed at 12.5%.",
+    "stamp_duty": "0.005% (from July 1st, 2020)",
+    "launch_date": "2022-10-28",
+    "isin": "INF179KC1DU7"
+  }
+}

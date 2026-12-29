@@ -1,0 +1,13 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "dimensions": 384,
+  "chunk_count": 35,
+  "built_at": "2026-12-29T13:04:10.573989Z",
+  "source_hashes": {
+    "hdfc-mid-cap": "4ee49636b977e516fb36de52de23390e2026571859faad73b7d52052146fcbd2",
+    "hdfc-small-cap": "253a08e4329130b93024fe59f9b82dfd1f8201bc0f5c3d13529e72dc4de9631c",
+    "hdfc-large-cap": "e9b70fa2ea1641af4436d7e7276047008debaa2da1c173ef5db2db276df6506a",
+    "hdfc-silver-etf-fof": "6fd984f7bb740b2841641fd1edbc6ffc00fff6f2b4d7b992e1ea8a6b1dd115da",
+    "hdfc-multi-cap": "8d6ebbf1184c0c50c7790daee7b274481b4fd77907b12d852cacaa5404744454"
+  }
+}

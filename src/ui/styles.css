@@ -1,0 +1,212 @@
+/* What Streamlit's theme cannot do. Colours and sizes come from the Stitch design system.
+   Most rules use our own classes and container keys (st-key-*). Those that rely on
+   Streamlit's data-testid names are grouped at the end; check them after an upgrade. */
+
+:root {
+  --teal: #0f766e;
+  --teal-dark: #0a4f49;
+  --text: #181c1c;
+  --text-soft: #3e4947;
+  --line: #d3ddd9;
+  --shadow: 0 1px 3px rgba(24, 28, 28, 0.04);
+  --header: 63px;
+}
+
+/* Header */
+.st-key-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  height: var(--header);
+  background: #f7faf8;
+  border-bottom: 1px solid var(--line);
+}
+.st-key-header header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: calc(var(--header) - 1px);
+  padding: 0 24px;
+}
+.title { font-size: 18px; font-weight: 600; line-height: 26px; letter-spacing: -0.4px; }
+.disclaimer, .notice {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  color: #78350f;
+  font-size: 14px;
+  line-height: 20px;
+}
+.disclaimer { padding: 4px 16px; font-weight: 500; }
+.disclaimer::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  vertical-align: -3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2378350f' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.2'/%3E%3Cpath d='M8 7.3v3.7M8 4.8v1.2'/%3E%3C/svg%3E");
+}
+.notice { padding: 8px 16px; }
+
+/* Sidebar */
+[data-testid="stSidebar"] h2 {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+[data-testid="stSidebar"] :is(ul, li, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+[data-testid="stSidebar"] .schemes li { margin-bottom: 8px; }
+[data-testid="stSidebar"] .plan {
+  margin-bottom: 32px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+[data-testid="stSidebar"] .topics { display: flex; flex-wrap: wrap; gap: 4px; }
+[data-testid="stSidebar"] .topics li {
+  padding: 4px 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* Welcome */
+:is(.st-key-welcome, .st-key-gate) { justify-content: center; min-height: calc(100vh - 290px); }
+h1.welcome {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.4px;
+}
+.lead { margin: 0 0 16px; color: var(--text-soft); font-size: 17px; line-height: 26px; }
+[class*="st-key-example_"] button {
+  min-height: 58px;
+  padding: 16px 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+[class*="st-key-example_"] button > div,
+[class*="st-key-example_"] button > div > span { width: 100%; justify-content: space-between; }
+[class*="st-key-example_"] [data-testid="stIconMaterial"],
+.st-key-all_examples button:enabled { color: var(--teal); }
+[class*="st-key-example_"] button p { font-size: 16px; line-height: 24px; }
+[class*="st-key-example_"] button:hover { border-color: var(--teal); color: var(--text); }
+
+/* Conversation */
+.st-key-conversation { gap: 24px; }
+.st-key-all_examples button { min-height: 36px; padding: 4px 16px; background: #fff; }
+.st-key-all_examples button p { font-size: 14px; font-weight: 500; }
+.question { display: flex; justify-content: flex-end; }
+.question p {
+  max-width: 85%;
+  margin: 0;
+  padding: 16px 24px;
+  background: #e8f3f0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+.answer {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font-variant-numeric: tabular-nums;
+}
+.answer p { margin: 0; line-height: 24px; overflow-wrap: anywhere; text-wrap: pretty; }
+.answer footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+.answer a {
+  color: var(--teal);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.answer a:hover { color: var(--teal-dark); }
+
+/* Question box and passcode */
+.st-key-ask { gap: 4px; }
+.st-key-ask .notice { margin-bottom: 4px; }
+:is(.st-key-ask, .st-key-gate) [data-testid="InputInstructions"] { display: none; }
+:is(.st-key-ask, .st-key-gate) button { min-height: 44px; padding: 8px 24px; }
+:is(.st-key-ask, .st-key-gate) button p { font-size: 16px; font-weight: 500; }
+:is(.st-key-ask, .st-key-gate) [data-testid="stHorizontalBlock"] { gap: 8px; }
+:is(.st-key-ask, .st-key-gate) [data-testid="stTextInputRootElement"] { height: 44px; }
+:is(.st-key-ask, .st-key-gate) input { padding-left: 16px; font-size: 16px; }
+.st-key-ask input::placeholder { color: var(--text-soft); opacity: 1; }
+.helper { margin: 0; color: var(--text-soft); font-size: 14px; line-height: 20px; }
+
+/* Keyboard focus */
+:is(button, a):focus-visible {
+  outline: 2px solid var(--teal) !important;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+/* Streamlit's own layout */
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stSidebar"] { top: var(--header); height: calc(100% - var(--header)); }
+[data-testid="stMainBlockContainer"], [data-testid="stBottomBlockContainer"] {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 32px;
+}
+[data-testid="stMainBlockContainer"] { padding-top: calc(var(--header) + 16px); }
+[data-testid="stBottom"] > div { background: #f7faf8; border-top: 1px solid var(--line); }
+[data-testid="stSidebar"] { border-right: 1px solid var(--line); }
+[data-testid="stSidebarContent"] { padding: 0; }
+[data-testid="stSidebarUserContent"] { padding: 32px 14px; } /* Streamlit adds 10px */
+
+/* Wide screens: the sidebar is always open, so its buttons are not needed. */
+@media (min-width: 768px) {
+  [data-testid="stSidebar"] {
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+    transform: none !important;
+    margin-left: 0 !important;
+  }
+  [data-testid="stSidebarContent"] { width: 260px; visibility: visible !important; }
+  [data-testid="stSidebarHeader"],
+  [data-testid="stSidebarResizeHandle"],
+  [data-testid="stExpandSidebarButton"] { display: none !important; }
+}
+
+/* Small screens: leave room for the button that opens the sidebar. */
+@media (max-width: 767.98px) {
+  .st-key-header header { gap: 8px; padding: 0 16px 0 56px; }
+  .title { font-size: 16px; line-height: 20px; }
+  .disclaimer { padding: 4px 8px; font-size: 13px; line-height: 18px; }
+  [data-testid="stMainBlockContainer"], [data-testid="stBottomBlockContainer"] {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  [data-testid="stSidebarUserContent"] { padding-top: 0; }
+}

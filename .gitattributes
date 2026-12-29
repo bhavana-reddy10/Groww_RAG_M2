@@ -1,0 +1,5 @@
+# Same line endings on Windows and Linux, so data built on either shows only real changes.
+* text=auto eol=lf
+*.npy binary
+# A saved page, kept exactly as it was fetched.
+tests/fixtures/*.html -text

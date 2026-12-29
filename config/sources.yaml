@@ -1,0 +1,48 @@
+# Allowlist of scheme pages: only these URLs may be fetched or cited.
+# scheme_name must match the name on the page, or the build stops.
+
+- id: hdfc-mid-cap
+  amc: HDFC
+  scheme_name: HDFC Mid Cap Fund Direct Growth
+  url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+  aliases:
+    - hdfc mid cap fund
+    - hdfc mid cap
+    - hdfc midcap
+
+- id: hdfc-small-cap
+  amc: HDFC
+  scheme_name: HDFC Small Cap Fund Direct Growth
+  url: https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth
+  aliases:
+    - hdfc small cap fund
+    - hdfc small cap
+    - hdfc smallcap
+
+- id: hdfc-large-cap
+  amc: HDFC
+  scheme_name: HDFC Large Cap Fund Direct Growth
+  url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  aliases:
+    - hdfc large cap fund
+    - hdfc large cap
+    - hdfc largecap
+
+- id: hdfc-silver-etf-fof
+  amc: HDFC
+  scheme_name: HDFC Silver ETF FoF Direct Growth
+  url: https://groww.in/mutual-funds/hdfc-silver-etf-fof-direct-growth
+  aliases:
+    - hdfc silver etf fof
+    - hdfc silver etf fund of fund
+    - hdfc silver fof
+    - hdfc silver fund
+
+- id: hdfc-multi-cap
+  amc: HDFC
+  scheme_name: HDFC Multi Cap Fund Direct Growth
+  url: https://groww.in/mutual-funds/hdfc-multi-cap-fund-direct-growth
+  aliases:
+    - hdfc multi cap fund
+    - hdfc multi cap
+    - hdfc multicap

@@ -1,0 +1,37 @@
+# Loaded and validated by src/config.py. Secrets belong in .env, not here.
+
+# Embedding model. Rebuild the index after changing it.
+embedding_model: BAAI/bge-small-en-v1.5
+
+# The model's exact version on Hugging Face. Change it together with the model.
+embedding_revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+
+# Number of chunks passed to the answer generator.
+top_k: 3
+
+# Minimum cosine similarity (0 to 1) for a chunk to count as evidence.
+# It stops unrelated questions (up to 0.55 when tested; real ones scored 0.75 or more).
+# It cannot detect missing facts, which score like real ones.
+score_threshold: 0.6
+
+# Added to the similarity of chunks whose topic is named by a keyword in the question.
+keyword_boost: 0.1
+
+# Groq model that writes answers and classifies unclear questions. The app shares the
+# account's limits: 10 requests and 8,000 tokens a minute, 100 and 200,000 a day.
+llm_model: openai/gpt-oss-120b
+
+# Give up on a call after this long and use the fixed sentence instead.
+llm_timeout_seconds: 15
+
+# Includes the model's hidden reasoning, so leave room above the answer's own length.
+llm_max_output_tokens: 700
+
+# Pause between page fetches, in seconds.
+request_delay_seconds: 2.0
+
+# Longest question the UI accepts. Longer ones are rejected, not cut.
+max_question_chars: 300
+
+# Show a notice in the UI when data is older than this many days.
+staleness_limit_days: 7

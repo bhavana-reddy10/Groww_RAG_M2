@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutual Fund FAQ Assistant — Answer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F4F2',
+        'light-on-primary-container': '#0A4F49',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8F3F0',
+        'light-on-secondary-container': '#181C1C',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E5E9E7',
+        'light-on-surface': '#181C1C',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#D3DDD9',
+        'light-notice': '#FEF3C7',
+        'light-on-notice': '#78350F',
+        'light-notice-border': '#F59E0B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Mobile Sidebar Toggle -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle schemes covered" aria-expanded="false" aria-controls="sidebar-nav" class="md:hidden inline-flex items-center justify-center rounded-md border border-light-outline-variant bg-light-surface-container-lowest w-[40px] h-[40px] text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <a href="../welcome/Welcome.html" class="font-title text-title-lg text-light-on-surface tracking-tight rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="title-lg">Mutual Fund FAQ Assistant</span>
+          </a>
+        </div>
+
+        <!-- Amber Notice Disclaimer (Stays visible while scrolling) -->
+        <div role="note" class="inline-flex items-center gap-gutter-xs rounded-sm bg-light-notice border border-light-notice-border px-gutter-md py-gutter-xs text-light-on-notice">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">
+            Facts-only. No investment advice.
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- App Body: Slim Left Sidebar + Centered 760px Main Column -->
+    <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
+
+      <!-- Slim Left Sidebar -->
+      <aside id="sidebar-nav" aria-label="Schemes and topics reference" class="hidden md:flex md:flex-col w-full md:w-[260px] shrink-0 border-b md:border-b-0 md:border-r border-light-outline-variant bg-light-surface-container-low/60 px-gutter-lg py-gutter-xl gap-gutter-xl">
+        <section aria-labelledby="schemes-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="schemes-heading" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+            Schemes covered
+          </h2>
+          <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+            <li>HDFC Mid Cap Fund</li>
+            <li>HDFC Small Cap Fund</li>
+            <li>HDFC Large Cap Fund</li>
+            <li>HDFC Silver ETF FoF</li>
+            <li>HDFC Multi Cap Fund</li>
+          </ul>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant">
+            Direct plan, Growth option only
+          </p>
+        </section>
+
+        <section aria-labelledby="topics-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="topics-heading" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+            What you can ask about
+          </h2>
+          <ul class="flex flex-wrap gap-gutter-xs">
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">expense ratio</li>
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">exit load</li>
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">minimum investment</li>
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">riskometer</li>
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">benchmark</li>
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">NAV</li>
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">fund size</li>
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">tax</li>
+            <li class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface-variant">fund managers</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Main Column (~760px centered) -->
+      <main class="flex-1 flex flex-col min-w-0">
+        <div class="w-full max-w-[760px] mx-auto flex-1 flex flex-col px-gutter-md md:px-gutter-xl pt-gutter-xl pb-gutter-xl gap-gutter-lg">
+
+          <!-- Back to Welcome Link -->
+          <div class="flex items-center">
+            <a href="../welcome/Welcome.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs min-h-[36px] text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">All examples</span>
+            </a>
+          </div>
+
+          <!-- Q&A Thread -->
+          <section aria-label="Question and answer" class="flex flex-col gap-gutter-lg">
+
+            <!-- User's Question (Right-aligned light tinted bubble) -->
+            <div class="flex justify-end">
+              <div class="rounded-md bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-md max-w-[85%] border border-light-outline-variant/60">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-secondary-container">
+                  What is the exit load of HDFC Small Cap Fund?
+                </p>
+              </div>
+            </div>
+
+            <!-- White Answer Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-[0_1px_3px_rgba(24,28,28,0.04)] p-gutter-lg">
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums text-pretty">
+                  HDFC Small Cap Fund Direct Growth has an exit load of 1% if redeemed within 1 year.
+                </p>
+              </div>
+              <hr class="my-gutter-md border-light-outline-variant">
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <a href="https://groww.in" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-light-primary underline underline-offset-4 hover:text-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">Source: groww.in</a>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Last updated from sources: 27 Dec 2026
+                </span>
+              </footer>
+            </article>
+
+          </section>
+
+        </div>
+
+        <!-- Fixed Bottom Question Box -->
+        <div class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant mt-auto">
+          <div class="w-full max-w-[760px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-md">
+            <form action="../answer/Answer.html" method="get" class="flex flex-col gap-gutter-xs">
+              <div class="flex items-stretch gap-gutter-sm">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1">
+                  <span data-design-text-token="label-md" class="sr-only font-label text-label-md">Ask a question about one scheme</span>
+                  <input type="text" name="q" placeholder="Ask about one scheme, e.g. exit load of HDFC Small Cap Fund" aria-describedby="question-helper-text" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm min-h-[44px] font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                </label>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center rounded-md bg-light-primary px-gutter-lg py-gutter-sm min-h-[44px] shrink-0 text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:opacity-90">
+                  <span data-design-text-token="label-lg">Ask</span>
+                </button>
+              </div>
+              <p id="question-helper-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Don&#39;t enter personal details such as PAN, Aadhaar or phone numbers.
+              </p>
+            </form>
+          </div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('sidebar-nav');
+      if (btn && sidebar) {
+        btn.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden', !isHidden);
+          sidebar.classList.toggle('flex', isHidden);
+          btn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

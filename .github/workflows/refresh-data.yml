@@ -1,0 +1,64 @@
+# Fetch the Groww pages, rebuild the index and commit it, but only if every step passes.
+name: Refresh data
+
+on:
+  schedule:
+    # 10:30 AM in India, every day. GitHub may start it late when it is busy.
+    - cron: "30 10 * * *"
+      timezone: "Asia/Kolkata"
+  workflow_dispatch: # the "Run workflow" button
+
+permissions:
+  contents: write # to commit the data
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # also stops a step if any command in a pipe fails
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Actions are pinned to commits because this job can write to the repository.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface
+          key: embedding-model-${{ hashFiles('config/settings.yaml') }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Keep the previous records for comparison
+        run: cp -r data/index/records "$RUNNER_TEMP/previous"
+
+      - name: Fetch the pages and build the index
+        run: python -m src.ingestion.build
+
+      - name: List changed facts in the run summary
+        run: python -m src.ingestion.changes "$RUNNER_TEMP/previous" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Run the tests
+        run: python -m pytest -q
+
+      - name: Check retrieval on the new index
+        run: python -m tests.eval.run_retrieval dev
+
+      - name: Commit the new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed data/chunks data/index
+          git commit -m "Refresh data, $(TZ=Asia/Kolkata date +%F)"
+          git push

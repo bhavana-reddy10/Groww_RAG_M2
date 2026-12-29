@@ -1,0 +1,28 @@
+# The app on Render. See docs/deployment-plan.md.
+services:
+  - type: web
+    name: mutual-fund-faq
+    runtime: python
+    plan: free # 0.5c-512mb is the Starter plan, which does not sleep
+    region: singapore # nearest to India; cannot be changed later
+    branch: main
+    # Not checksPass: the daily data commit starts no checks, so it might never deploy.
+    autoDeployTrigger: commit
+    # The retrieval check downloads the model, and stops a deployment with a bad index.
+    buildCommand: pip install -r requirements.txt && python -m tests.eval.run_retrieval dev
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    healthCheckPath: /_stcore/health
+    buildFilter:
+      ignoredPaths:
+        - docs/**
+        - .github/**
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: HF_HOME # inside the project folder, so that the app can use the build's download
+        value: /opt/render/project/src/.hf-cache
+      # Typed into Render when the service is created, never stored in Git.
+      - key: GROQ_API_KEY
+        sync: false
+      - key: APP_PASSCODE
+        sync: false

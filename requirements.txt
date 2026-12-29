@@ -1,0 +1,25 @@
+# Direct dependencies, pinned. Python 3.12.
+
+# Ingestion
+httpx==0.29.0
+beautifulsoup4==4.15.0
+
+# Settings and validation
+pydantic==2.14.4
+PyYAML==6.0.5
+
+# Embeddings and vector search
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface_hub==2.8.0
+numpy==2.5.5
+
+# Answer generation
+groq==1.7.0
+python-dotenv==1.2.5
+
+# User interface
+streamlit==1.69.0
+
+# Tests
+pytest==9.2.0

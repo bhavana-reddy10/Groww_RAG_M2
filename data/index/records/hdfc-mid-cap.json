@@ -1,0 +1,31 @@
+{
+  "scheme_id": "hdfc-mid-cap",
+  "scheme_name": "HDFC Mid Cap Fund Direct Growth",
+  "amc": "HDFC Mutual Fund",
+  "source_url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+  "fetched_at": "2026-12-27",
+  "facts": {
+    "category": "Equity",
+    "sub_category": "Mid Cap",
+    "expense_ratio_pct": 0.73,
+    "exit_load": "Exit load of 1% if redeemed within 1 year.",
+    "min_sip_inr": 100,
+    "min_lumpsum_inr": 100,
+    "riskometer": "Very High",
+    "benchmark": "NIFTY Midcap 150 Total Return Index",
+    "fund_managers": [
+      "Chirag Setalvad",
+      "Bhagyesh Kagalkar",
+      "Gopal Agrawal"
+    ],
+    "nav_inr": 230.813,
+    "nav_date": "2026-12-24",
+    "fund_size_inr_crore": 109847.79,
+    "lock_in": "not stated",
+    "objective": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Mid-Cap companies.",
+    "tax": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.",
+    "stamp_duty": "0.005% (from July 1st, 2020)",
+    "launch_date": "2013-01-01",
+    "isin": "INF179K01XQ0"
+  }
+}

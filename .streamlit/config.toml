@@ -1,0 +1,44 @@
+# Look of the page, from the Stitch design. Anything the theme cannot do is in src/ui/styles.css.
+
+[server]
+# Serves the fonts in static/, so that browsers do not contact Google Fonts.
+enableStaticServing = true
+# Skip the request for an email address on first run.
+showEmailPrompt = false
+
+[client]
+toolbarMode = "minimal"
+# Tracebacks go to the log, never to the page.
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#F7FAF8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#181C1C"
+linkColor = "#0F766E"
+borderColor = "#D3DDD9"
+showWidgetBorder = true
+baseRadius = "12px"
+buttonRadius = "12px"
+baseFontSize = 16
+font = "Inter, sans-serif"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin.woff2"
+weight = "100 900"
+
+# Needed for the rupee sign.
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-ext.woff2"
+weight = "100 900"
+unicodeRange = "U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0"
+
+[theme.sidebar]
+backgroundColor = "#F1F4F3"
