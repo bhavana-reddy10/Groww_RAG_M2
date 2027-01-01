@@ -2,12 +2,12 @@
   "embedding_model": "BAAI/bge-small-en-v1.5",
   "dimensions": 384,
   "chunk_count": 35,
-  "built_at": "2026-12-31T12:54:48.790513Z",
+  "built_at": "2027-01-01T13:27:35.734107Z",
   "source_hashes": {
-    "hdfc-mid-cap": "7e28df9578685247b253b15df41261af9533f594b4ac14842d2e9f3b7444fd2c",
-    "hdfc-small-cap": "bc6b64d084f7dae4ffe849711011fd9474d84e5797d8c8c7bab76592a9da879a",
-    "hdfc-large-cap": "5374d727e5a2b9997fdec3e80276c977e7d6f5289bdb23e864e1b97d341d74c5",
-    "hdfc-silver-etf-fof": "de2ec03d1aaf0203c92e5944306bfac9dd656feb750aedc638a89fca807e1a26",
-    "hdfc-multi-cap": "950dd355782d255d490b97fc1921057b202dd495c24b46b0a13e94ee8cd5fc59"
+    "hdfc-mid-cap": "657ca7d595f9f917bc01cee63156e4b4668b09e42f4b428b3838ef81f1336af9",
+    "hdfc-small-cap": "abfc7ac76b0e646e291bec12d30790fe3cf5e02eba5388cb14a95ec6000b75a1",
+    "hdfc-large-cap": "b6fe590e6b7f6b4f3e59c83d653c044d7c2b501cceb3f3a2b29892260c450f56",
+    "hdfc-silver-etf-fof": "68507441f91135a2fd712db3c23dd4dec7c11e2e68d2ee7f1d40eb4fe2c79011",
+    "hdfc-multi-cap": "e4f61ffc75b08d4b21d244172766f0fd3bdf0800df8ede39bf181e1a3033ac7c"
   }
 }
