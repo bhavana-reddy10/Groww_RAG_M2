@@ -3,7 +3,7 @@
   "scheme_name": "HDFC Large Cap Fund Direct Growth",
   "amc": "HDFC Mutual Fund",
   "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
-  "fetched_at": "2027-01-01",
+  "fetched_at": "2027-01-02",
   "facts": {
     "category": "Equity",
     "sub_category": "Large Cap",
@@ -18,8 +18,8 @@
       "Bhagyesh Kagalkar",
       "Gopal Agrawal"
     ],
-    "nav_inr": 1275.263,
-    "nav_date": "2026-12-31",
+    "nav_inr": 1273.317,
+    "nav_date": "2027-01-01",
     "fund_size_inr_crore": 41863.23,
     "lock_in": "not stated",
     "objective": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies.",
